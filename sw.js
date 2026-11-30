@@ -1,5 +1,5 @@
-/* Service worker: l'app resta utilizzabile anche senza rete e si aggiorna da sola quando c'è connessione */
-const CACHE = 'catalogo-expo-v4.3';
+/* Service worker: app utilizzabile anche senza rete. Le foto in img/ restano salvate dopo il primo utilizzo. */
+const CACHE = 'catalogo-expo-v5.1';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -11,7 +11,14 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
-  e.respondWith(
+  if (u.pathname.indexOf('/img/') >= 0) {            /* foto: prima la copia salvata, poi la rete */
+    e.respondWith(caches.match(e.request).then(m => m || fetch(e.request).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return r;
+    })));
+    return;
+  }
+  e.respondWith(                                      /* pagina e file dell'app: prima la rete (aggiornamenti), poi la copia */
     fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return r; })
       .catch(() => caches.match(e.request).then(m => m || caches.match('index.html')))
   );

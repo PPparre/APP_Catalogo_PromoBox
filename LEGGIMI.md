@@ -3,7 +3,7 @@
 Questa cartella è un'app web installabile (PWA). Per installarla sul telefono deve stare online su un indirizzo HTTPS.
 
 ## 1. Pubblicare su GitHub Pages
-1. Crea un repository su GitHub (anche privato se il tuo piano lo consente per Pages) e carica **tutti** i file di questa cartella, mantenendo la cartella `icons`.
+1. Crea un repository su GitHub (anche privato se il tuo piano lo consente per Pages) e carica **tutti** i file di questa cartella, mantenendo le cartelle `icons` e `img` (con le sottocartelle `prev` ed `expo`).
 2. Vai in *Settings → Pages*, scegli *Deploy from a branch*, ramo `main`, cartella `/ (root)`, poi *Save*.
 3. Dopo un minuto circa l'app è raggiungibile all'indirizzo `https://TUOUTENTE.github.io/NOMEREPOSITORY/`.
 
@@ -14,7 +14,7 @@ Questa cartella è un'app web installabile (PWA). Per installarla sul telefono d
 L'icona "Expo" compare nella schermata Home e l'app si apre a schermo intero, senza barra del browser.
 
 ## 3. Aggiornamenti
-Per aggiornare il catalogo sostituisci `index.html` su GitHub: l'app si aggiorna da sola alla prima apertura con connessione.
+Le foto grandi stanno in `img/` e si scaricano solo quando servono, quindi la pagina iniziale è leggera. Per aggiornare il catalogo sostituisci `index.html` su GitHub: l'app si aggiorna da sola alla prima apertura con connessione.
 Senza rete l'app resta usabile con l'ultima versione scaricata.
 
 ## Nota di sicurezza
